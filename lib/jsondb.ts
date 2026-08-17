@@ -1,8 +1,11 @@
 import fs from 'fs';
 import path from 'path';
 
-const DATA_DIR = path.join(process.cwd(), 'data');
+// Vercel pe filesystem read-only hai — /tmp use karo production mein
+const IS_PROD = process.env.NODE_ENV === 'production';
+const DATA_DIR = IS_PROD ? '/tmp' : path.join(process.cwd(), 'data');
 const DB_PATH = path.join(DATA_DIR, 'db.json');
+
 
 type User = { id: number; name: string; email: string; password: string; created_at: string; };
 type Course = { id: number; name: string; subject: string; grade: number; price: number; teacher_name: string; teacher_rating: number; description: string; image_url: string; };
