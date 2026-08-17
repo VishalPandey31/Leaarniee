@@ -1,12 +1,13 @@
-import { NextResponse } from 'next/server';
+import { NextRequest, NextResponse } from 'next/server';
 import { clearAuthCookie } from '@/lib/auth';
 
-// GET — browser se seedha /api/auth/logout khola → /login pe bhejo
-export async function GET() {
-  return NextResponse.redirect(new URL('/login', 'https://learniee-zeta.vercel.app'));
+export async function GET(req: NextRequest) {
+  const loginUrl = new URL('/login', req.url);
+  return NextResponse.redirect(loginUrl);
 }
 
-export async function POST() {
+export async function POST(req: NextRequest) {
   await clearAuthCookie();
-  return NextResponse.redirect(new URL('/login', 'https://learniee-zeta.vercel.app'));
+  const loginUrl = new URL('/login', req.url);
+  return NextResponse.redirect(loginUrl);
 }
